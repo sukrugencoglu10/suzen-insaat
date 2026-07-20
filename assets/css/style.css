@@ -668,9 +668,30 @@ a:hover {
     display: none;
   }
 
+  /* App-style floating header card (mobile only) */
+  .header {
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  .menu-toggle {
+    background: var(--gray-50);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Mobilde hero yüksekliği içeriğe göre küçülür (metin/butonlar kaldırıldığı için boşluk kalmasın) */
+  .hero {
+    min-height: auto;
+    padding-bottom: var(--space-lg);
+  }
+
   .hero-layout {
     flex-direction: column;
-    gap: 1.5rem; /* Azaltıldı: Başlıklar arası boşluğu kapatır */
+    gap: 0.25rem; /* Azaltıldı: Başlıklar arası boşluğu kapatır */
   }
 
   .hero-layout .hero-content {
@@ -680,7 +701,7 @@ a:hover {
   .hero-layout h1 {
     order: 1;
     text-align: center;
-    margin-top: 2rem;
+    margin-top: 0;
     margin-bottom: 0.5rem;
     position: relative;
     z-index: 1;
@@ -734,6 +755,13 @@ a:hover {
 
   .btn-text-desktop { display: none; }
   .btn-text-mobile { display: inline; }
+
+  /* Mobilde alttaki dashboard kartlarıyla tekrar olduğu için gizlendi */
+  .hero-layout p,
+  .hero-mobile-cta-title,
+  .hero-buttons {
+    display: none !important;
+  }
 
 
   .accordion-panel {
@@ -1803,44 +1831,246 @@ a:hover {
     bottom: 0;
     left: 0;
     right: 0;
-    height: 60px;
+    height: 64px;
     z-index: 10000;
-    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    background: #ffffff;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.1);
+    padding-bottom: env(safe-area-inset-bottom, 0);
   }
 
   .bottom-bar-btn {
     flex: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 4px;
     text-decoration: none !important;
     font-weight: 600;
-    font-size: 0.95rem;
-  }
-
-  .btn-call {
-    background: #ffffff;
-    color: #E65000 !important;
-  }
-
-  .btn-call svg {
-    fill: #E65000 !important;
-  }
-
-  .btn-directions {
-    background: #f29f12;
-    color: white !important;
-    border-left: 1px solid rgba(0,0,0,0.1);
-  }
-
-  .btn-directions svg {
-    fill: white !important;
+    font-size: 0.68rem;
+    color: var(--gray-500) !important;
+    transition: color 0.2s ease;
   }
 
   .bottom-bar-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
+    stroke: var(--gray-500);
+    stroke-width: 1.8;
+    fill: none;
+    transition: stroke 0.2s ease, fill 0.2s ease;
+  }
+
+  .bottom-bar-btn.active {
+    color: var(--red-600) !important;
+  }
+
+  .bottom-bar-btn.active svg {
+    stroke: var(--red-600);
+  }
+
+  /* Ortadaki WhatsApp butonuna yer açmak için bitişik sekmeleri dışa kaydır */
+  .mobile-bottom-bar .bottom-bar-btn:nth-child(2) {
+    margin-right: 16px;
+  }
+
+  .mobile-bottom-bar .bottom-bar-btn:nth-child(4) {
+    margin-left: 30px;
+  }
+
+  .bottom-bar-center {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: #25d366;
+    border: 4px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.45);
+    transition: transform 0.2s ease;
+  }
+
+  .bottom-bar-center:active {
+    transform: translateX(-50%) scale(0.94);
+  }
+
+  .bottom-bar-center svg {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+  }
+
+  /* Alt bar merkezinde WhatsApp butonu olduğu için ayrık kayan buton mobilde gizlenir */
+  .whatsapp-float {
+    display: none !important;
+  }
+}
+
+/* === APP-STYLE MOBILE DASHBOARD (Ana Sayfa, mobil özel) === */
+.app-dashboard,
+.app-quick-actions {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .app-dashboard {
+    display: block;
+    padding: var(--space-lg) 0 var(--space-xl);
+  }
+
+  /* Hızlı erişim ikonları hero'nun en tepesine taşındı */
+  .hero-layout .app-quick-actions {
+    order: -1;
+    margin-top: 1rem;
+  }
+
+  /* Mobilde hero arka plan görseli kaldırıldı */
+  .hero::before {
+    display: none;
+  }
+
+  .app-quick-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-quick-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none !important;
+  }
+
+  .app-quick-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--red-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .app-quick-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--red-600);
+    stroke-width: 1.8;
+  }
+
+  .app-quick-item span:last-child {
+    font-size: 0.66rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .app-action-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .app-action-card {
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+    text-decoration: none !important;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 110px;
+  }
+
+  .app-action-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--gray-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+  }
+
+  .app-action-icon svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--text-primary);
+    fill: none;
+    stroke-width: 2;
+  }
+
+  .app-action-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-top: auto;
+  }
+
+  .app-action-desc {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  .app-promo-card {
+    display: block;
+    background: linear-gradient(135deg, var(--red-600), var(--red-800));
+    border-radius: 20px;
+    padding: 22px;
+    text-decoration: none !important;
+    box-shadow: 0 10px 25px rgba(205, 0, 0, 0.25);
+  }
+
+  .app-promo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    margin-bottom: 14px;
+  }
+
+  .app-promo-card h3 {
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 16px;
+  }
+
+  .app-promo-btn {
+    display: inline-block;
+    background: #fff;
+    color: var(--red-600);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 9px 18px;
+    border-radius: var(--radius-full);
   }
 }
 
@@ -2532,5 +2762,313 @@ a:hover {
 .card:hover {
   box-shadow: 0 10px 30px rgba(0,0,0,0.08);
   border-color: var(--red-100);
+}
+
+/* ============================================================
+   PREMIUM MOBİL RÖTUŞ (≤900px)
+   Tipografi, derinlik, dokunma geri bildirimi ve tutarlı ritim
+   ============================================================ */
+@media (max-width: 900px) {
+  /* --- Genel render kalitesi --- */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  a, button, .app-quick-item, .app-action-card, .bottom-bar-btn, .bottom-bar-center {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  /* --- Header: cam efektli premium kart --- */
+  .header {
+    border-radius: 0 0 22px 22px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    box-shadow: 0 8px 26px rgba(17, 24, 39, 0.07);
+  }
+
+  /* --- Hero başlığı: taşmayı gider + premium tipografi --- */
+  .hero h1 {
+    font-size: clamp(1.3rem, 5vw, 1.7rem);
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .hero-layout h1 span {
+    white-space: normal !important;
+  }
+
+  /* --- Hızlı erişim ikonları: yumuşak derinlik + dokunuş --- */
+  .hero-layout .app-quick-actions {
+    margin-top: 0.6rem;
+    margin-bottom: 6px;
+    gap: 4px;
+  }
+  .app-quick-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(150deg, #ffffff 0%, var(--red-50) 100%);
+    border: 1px solid var(--red-100);
+    box-shadow: 0 6px 16px rgba(205, 0, 0, 0.10),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .app-quick-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke-width: 2;
+  }
+  .app-quick-item:active .app-quick-icon {
+    transform: scale(0.92);
+    box-shadow: 0 3px 10px rgba(205, 0, 0, 0.14);
+  }
+  .app-quick-item span:last-child {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--gray-700);
+    letter-spacing: 0.005em;
+  }
+
+  /* --- Hero akordeon: premium derinlik --- */
+  .hero-accordion {
+    border-radius: 20px;
+    gap: 8px;
+    box-shadow: 0 14px 34px rgba(17, 24, 39, 0.13);
+  }
+  .accordion-panel {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .panel-btn {
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  /* --- Aksiyon kartları: yumuşak gölge + basış --- */
+  .app-action-card {
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.06);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .app-action-card:active {
+    transform: translateY(1px) scale(0.99);
+    box-shadow: 0 4px 12px rgba(17, 24, 39, 0.09);
+  }
+  .app-action-icon {
+    background: var(--red-50);
+    color: var(--red-600);
+  }
+  .app-action-icon svg {
+    stroke: var(--red-600);
+  }
+  .app-action-title {
+    letter-spacing: -0.01em;
+  }
+
+  /* --- Promo kartı: parlama + basış --- */
+  .app-promo-card {
+    border-radius: 22px;
+    box-shadow: 0 16px 34px rgba(205, 0, 0, 0.26);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition-fast);
+  }
+  .app-promo-card::after {
+    content: "";
+    position: absolute;
+    top: -45%;
+    right: -20%;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+    pointer-events: none;
+  }
+  .app-promo-card:active {
+    transform: scale(0.99);
+  }
+  .app-promo-btn {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  }
+
+  /* --- Alt navigasyon: cam efekti + premium merkez buton --- */
+  .mobile-bottom-bar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    box-shadow: 0 -8px 28px rgba(17, 24, 39, 0.10);
+  }
+  .bottom-bar-center {
+    background: linear-gradient(145deg, #2fe070 0%, #17b657 100%);
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.5);
+  }
+}
+
+/* ============================================================
+   MOBİL HERO SLIDER (≤900px)
+   Akordeon → yatay kaydırmalı (swipe) slider + nokta göstergesi
+   ============================================================ */
+@media (max-width: 900px) {
+  /* Hero yüksekliğini içeriğe göre daralt (100vh boşluğunu kaldır) */
+  .hero {
+    min-height: auto;
+    padding-bottom: var(--space-md);
+  }
+
+  .hero-accordion {
+    flex: 0 0 auto; /* flex-basis:0% collapse'ini engelle, height uygulansın */
+    flex-direction: row;
+    height: 210px;
+    min-height: 0;
+    margin-bottom: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0;
+    border-radius: 20px;
+  }
+  .hero-accordion::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hero-accordion .accordion-panel,
+  .hero-accordion .accordion-panel.active {
+    flex: 0 0 100% !important;
+    width: 100%;
+    min-height: 0;
+    height: 100%;
+    scroll-snap-align: start;
+    border-radius: 20px;
+  }
+
+  /* Her slaytta içerik tam görünür */
+  .hero-accordion .accordion-panel .panel-content h3 {
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+    white-space: normal;
+  }
+  .hero-accordion .accordion-panel .panel-content p {
+    max-height: 40px;
+    opacity: 1;
+    margin-bottom: 12px;
+  }
+  .hero-accordion .accordion-panel .panel-btn {
+    max-height: 50px;
+    opacity: 1;
+    padding: 8px 20px;
+  }
+
+  /* Nokta göstergeleri */
+  .hero-slider-dots {
+    order: 3;
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .hero-slider-dots .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gray-300);
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+  .hero-slider-dots .dot.active {
+    width: 22px;
+    border-radius: 4px;
+    background: var(--red-600);
+  }
+}
+
+/* ============================================================
+   LAMİNANT ÜRÜN VİTRİNİ (mobil, 3'lü grid)
+   ============================================================ */
+.laminate-showcase {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .laminate-showcase {
+    display: block;
+    padding: var(--space-lg) 0 var(--space-xl);
+    background: var(--white);
+  }
+  .laminate-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .laminate-head h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0;
+    color: var(--text-primary);
+  }
+  .laminate-head a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--red-600);
+    white-space: nowrap;
+  }
+  .laminate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .laminate-card {
+    display: block;
+    text-decoration: none !important;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    box-shadow: 0 6px 16px rgba(17, 24, 39, 0.06);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+  .laminate-card:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 3px 10px rgba(17, 24, 39, 0.09);
+  }
+  .laminate-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+  }
+  .laminate-card .lam-name {
+    display: block;
+    padding: 7px 6px 9px;
+    font-size: 0.63rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* --- Markalar bölümü: kompakt kayan şerit (mobilde başlıklar gizli) --- */
+  .brands-section {
+    padding: var(--space-lg) 0;
+  }
+  .brands-header {
+    display: none;
+  }
 }
 

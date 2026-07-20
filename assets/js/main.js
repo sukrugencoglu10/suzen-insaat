@@ -16,6 +16,67 @@ window.initHeroAccordion = function () {
   // Önceki timer varsa temizle
   if (accordion._autoTimer) clearInterval(accordion._autoTimer);
 
+  const isMobile = window.matchMedia("(max-width: 900px)").matches;
+
+  // === MOBİL: yatay kaydırmalı (swipe) slider + nokta göstergesi ===
+  if (isMobile) {
+    let dots = accordion.parentElement.querySelector(".hero-slider-dots");
+    if (!dots) {
+      dots = document.createElement("div");
+      dots.className = "hero-slider-dots";
+      panels.forEach((_, i) => {
+        const b = document.createElement("button");
+        b.className = "dot" + (i === 0 ? " active" : "");
+        b.type = "button";
+        b.setAttribute("aria-label", "Slayt " + (i + 1));
+        b.addEventListener("click", () => {
+          accordion.scrollTo({ left: i * accordion.clientWidth, behavior: "smooth" });
+        });
+        dots.appendChild(b);
+      });
+      accordion.insertAdjacentElement("afterend", dots);
+    }
+    const dotEls = dots.querySelectorAll(".dot");
+
+    let current = 0;
+    let paused = false;
+    let scrollRaf;
+
+    accordion.addEventListener(
+      "scroll",
+      () => {
+        if (scrollRaf) cancelAnimationFrame(scrollRaf);
+        scrollRaf = requestAnimationFrame(() => {
+          const idx = Math.round(accordion.scrollLeft / accordion.clientWidth);
+          if (idx !== current) {
+            current = idx;
+            dotEls.forEach((d, i) => d.classList.toggle("active", i === current));
+          }
+        });
+      },
+      { passive: true }
+    );
+
+    // Kullanıcı dokununca otomatik geçişi kısa süre duraklat
+    accordion.addEventListener(
+      "touchstart",
+      () => {
+        paused = true;
+        clearTimeout(accordion._resumeT);
+        accordion._resumeT = setTimeout(() => { paused = false; }, 4000);
+      },
+      { passive: true }
+    );
+
+    accordion._autoTimer = setInterval(() => {
+      if (paused) return;
+      const next = (current + 1) % panels.length;
+      accordion.scrollTo({ left: next * accordion.clientWidth, behavior: "smooth" });
+    }, 3500);
+    return;
+  }
+
+  // === MASAÜSTÜ: mevcut akordeon davranışı ===
   let currentIndex = 0;
   let isHovering = false;
 
@@ -570,4 +631,70 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(statsSection);
 
   }
+});
+
+// === APP-STYLE MOBILE BOTTOM NAVIGATION ===
+// Alt sabit bar'ı, sitedeki tüm sayfalarda 4 sekmeli app-tarzı gezinmeye çevirir.
+document.addEventListener("DOMContentLoaded", function () {
+  const bar = document.querySelector(".mobile-bottom-bar");
+  if (!bar) return;
+
+  const icons = {
+    home:
+      '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>',
+    grid:
+      '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+    building:
+      '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="10" height="18"/><path d="M14 8h6v13h-6"/><path d="M7 7h.01M7 11h.01M7 15h.01"/></svg>',
+    pin:
+      '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-7.2-7-12a7 7 0 1114 0c0 4.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+    whatsapp:
+      '<svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
+  };
+
+  const pathname = window.location.pathname;
+  const isEn = pathname.indexOf("/en/") !== -1;
+  const file = pathname.split("/").filter(Boolean).pop() || "index.html";
+  const inHizmetler =
+    pathname.indexOf("/hizmetler/") !== -1 || file === "hizmetler.html";
+  const mapsHref = "https://maps.app.goo.gl/f9twghMtnYGKgav76";
+  const waHref =
+    "https://wa.me/905324052877?text=" +
+    encodeURIComponent("Merhaba, hizmetleriniz hakkında bilgi almak istiyorum.");
+
+  const leftTabs = isEn
+    ? [
+        { href: "/en/index.html", label: "Home", icon: "home", active: file === "index.html" && isEn },
+        { href: "/en/index.html#services", label: "Services", icon: "grid", active: false },
+      ]
+    : [
+        { href: "/index.html", label: "Ana Sayfa", icon: "home", active: file === "index.html" && !isEn },
+        { href: "/hizmetler.html", label: "Hizmetler", icon: "grid", active: inHizmetler },
+      ];
+
+  const rightTabs = isEn
+    ? [
+        { href: "/en/gallery.html", label: "Gallery", icon: "building", active: file === "gallery.html" },
+        { href: mapsHref, label: "Directions", icon: "pin", active: false, external: true },
+      ]
+    : [
+        { href: "/projeler.html", label: "Projeler", icon: "building", active: file === "projeler.html" },
+        { href: mapsHref, label: "Yol Tarifi", icon: "pin", active: false, external: true },
+      ];
+
+  function renderTab(t) {
+    const ext = t.external ? ' target="_blank" rel="noopener noreferrer"' : "";
+    return (
+      '<a href="' + t.href + '" class="bottom-bar-btn' + (t.active ? " active" : "") + '"' + ext + ">" +
+      icons[t.icon] +
+      "<span>" + t.label + "</span></a>"
+    );
+  }
+
+  bar.innerHTML =
+    leftTabs.map(renderTab).join("") +
+    '<a href="' + waHref + '" class="bottom-bar-center" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile iletişime geç">' +
+    icons.whatsapp +
+    "</a>" +
+    rightTabs.map(renderTab).join("");
 });
