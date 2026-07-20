@@ -3072,3 +3072,127 @@ a:hover {
   }
 }
 
+/* ============================================================
+   İSTATİSTİK BÖLÜMÜ — kompakt premium kart (≤900px)
+   ============================================================ */
+@media (max-width: 900px) {
+  .stats-section {
+    padding: var(--space-lg) 0;
+    border-top: none;
+  }
+  .stats-section .section-header {
+    margin-bottom: var(--space-md);
+  }
+  .stats-section .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+  .stats-section .section-title {
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* 4 istatistik tek karta, ince ayraçlarla 2x2 */
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: #fff;
+    border: 1px solid var(--gray-100);
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.06);
+    overflow: hidden;
+  }
+  .stat-item {
+    padding: 16px 12px;
+  }
+  .stat-item:nth-child(odd) {
+    border-right: 1px solid var(--gray-100);
+  }
+  .stat-item:nth-child(1),
+  .stat-item:nth-child(2) {
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .stat-number {
+    font-size: 1.65rem;
+    margin-bottom: 2px;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+}
+
+/* ============================================================
+   PREMIUM MOBİL RİTİM & BÖLÜM RÖTUŞLARI (≤900px)
+   Daha sıkı dikey ritim, dengeli başlıklar, sade çip & kartlar
+   ============================================================ */
+@media (max-width: 900px) {
+  /* App-benzeri daha sıkı dikey ritim */
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+  .section-header {
+    margin-bottom: var(--space-lg);
+  }
+  .section-title {
+    font-size: 1.45rem;
+    letter-spacing: -0.015em;
+    margin-bottom: var(--space-sm);
+  }
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+  .section-description {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  /* Yerel referans çipleri: sade premium */
+  .referans-grid {
+    gap: 8px;
+  }
+  .referans-item {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-color: var(--gray-100);
+    box-shadow: 0 2px 6px rgba(17, 24, 39, 0.05);
+  }
+
+  /* Hesap makinesi kartı: kompakt premium */
+  .hesap-card {
+    padding: var(--space-lg);
+    border-color: var(--gray-100);
+    border-radius: 20px;
+    box-shadow: 0 10px 26px rgba(17, 24, 39, 0.08);
+  }
+  .hesap-tabs {
+    gap: 8px;
+    margin-bottom: var(--space-lg);
+  }
+  .hesap-tab {
+    border-radius: 12px;
+    padding: 11px 8px;
+  }
+  .hesap-input {
+    border-radius: 14px;
+  }
+  .hesap-btn {
+    border-radius: 14px;
+  }
+
+  /* Harita: premium çerçeve */
+  .section iframe[title="Süzen İnşaat Konum"] {
+    border-radius: 18px;
+  }
+
+  /* CTA (kırmızı) bölüm: premium buton */
+  .btn-secondary {
+    border-radius: var(--radius-full);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  }
+}
+
