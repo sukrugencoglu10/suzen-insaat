@@ -356,6 +356,163 @@
       </div>
     </section>
 
+    <!-- ============================================================
+         PREMIUM İNTERAKTİF MODÜLLER
+         1) İzometrik Çatı & Yalıtım Katman Görselleştirici
+         2) 3 Adımlı Yalıtım & Teklif Hesaplayıcı
+         3) Termal Öncesi / Sonrası Slider
+         ============================================================ -->
+
+    <!-- 1) ÇATI & YALITIM KATMAN GÖRSELLEŞTİRİCİ -->
+    <section id="cati-katmanlari" class="section layers-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Teknik Detay</span>
+          <h2 class="section-title">Çatı &amp; Yalıtım Katmanlarını Keşfedin</h2>
+          <p class="section-description">Doğru bir çatı, üst üste çalışan katmanlardan oluşur. Katmanlara tıklayın veya ayırarak her birinin görevini inceleyin.</p>
+        </div>
+
+        <div class="layers-grid">
+          <!-- İzometrik sahne -->
+          <div class="iso-wrap">
+            <div class="iso-toolbar">
+              <button type="button" class="iso-btn" id="isoExplode">Katmanları Ayır</button>
+              <button type="button" class="iso-btn iso-btn-ghost" id="isoReset">Sıfırla</button>
+            </div>
+            <div class="iso-scene" aria-hidden="true">
+              <div class="iso-stack" id="isoStack">
+                <!-- Katmanlar JS ile doldurulur -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Katman listesi + açıklama -->
+          <div class="layers-info">
+            <ul class="layer-list" id="layerList"></ul>
+            <div class="layer-detail" id="layerDetail">
+              <div class="layer-detail-badge" id="layerDetailNo">1</div>
+              <h3 id="layerDetailTitle">Bir katman seçin</h3>
+              <p id="layerDetailDesc">Soldaki görselden ya da listeden bir katmana tıklayarak teknik görevini görün.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) 3 ADIMLI YALITIM & TEKLİF HESAPLAYICI -->
+    <section id="yalitim-teklif" class="section quote-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Anında Ön Teklif</span>
+          <h2 class="section-title">3 Adımda Yalıtım Bütçenizi Hesaplayın</h2>
+          <p class="section-description">Çatı tipinizi, alanınızı ve malzeme segmentinizi seçin; tahmini bütçe ve teknik şartname taslağınızı saniyeler içinde oluşturalım.</p>
+        </div>
+
+        <div class="quote-card">
+          <!-- Adım göstergesi -->
+          <div class="quote-steps" id="quoteSteps">
+            <div class="quote-step active" data-step="1"><span class="qs-no">1</span><span class="qs-label">Çatı &amp; Alan</span></div>
+            <div class="quote-step" data-step="2"><span class="qs-no">2</span><span class="qs-label">Malzeme Segmenti</span></div>
+            <div class="quote-step" data-step="3"><span class="qs-no">3</span><span class="qs-label">Sonuç</span></div>
+          </div>
+
+          <!-- ADIM 1 -->
+          <div class="quote-panel active" data-panel="1">
+            <label class="quote-q">Çatı tipiniz nedir?</label>
+            <div class="quote-options" id="roofTypes">
+              <button type="button" class="quote-opt active" data-roof="egimli">
+                <span class="qo-ico">🏠</span><span class="qo-t">Eğimli Çatı</span><span class="qo-s">Kiremit / metal</span>
+              </button>
+              <button type="button" class="quote-opt" data-roof="teras">
+                <span class="qo-ico">🏢</span><span class="qo-t">Teras (Düz) Çatı</span><span class="qo-s">Membran sistem</span>
+              </button>
+              <button type="button" class="quote-opt" data-roof="panel">
+                <span class="qo-ico">🏭</span><span class="qo-t">Panel / Sandviç</span><span class="qo-s">Endüstriyel</span>
+              </button>
+            </div>
+            <label class="quote-q" for="quoteArea" style="margin-top:var(--space-lg);">Çatı alanınız kaç m²?</label>
+            <div class="quote-input-wrap">
+              <input type="number" id="quoteArea" class="quote-input" min="1" placeholder="Örn: 120">
+              <span class="quote-unit">m²</span>
+            </div>
+            <div class="quote-nav">
+              <span></span>
+              <button type="button" class="btn btn-red quote-next" data-goto="2">Devam →</button>
+            </div>
+          </div>
+
+          <!-- ADIM 2 -->
+          <div class="quote-panel" data-panel="2">
+            <label class="quote-q">Malzeme segmentini seçin</label>
+            <div class="quote-options quote-options-seg" id="segTypes">
+              <button type="button" class="quote-opt" data-seg="ekonomik">
+                <span class="qo-t">Ekonomik</span><span class="qo-s">Bütçe dostu, temel yalıtım</span>
+              </button>
+              <button type="button" class="quote-opt active" data-seg="standart">
+                <span class="qo-t">Standart</span><span class="qo-s">En çok tercih edilen denge</span>
+              </button>
+              <button type="button" class="quote-opt" data-seg="premium">
+                <span class="qo-t">Premium</span><span class="qo-s">Yüksek performans &amp; ömür</span>
+              </button>
+            </div>
+            <div class="quote-nav">
+              <button type="button" class="btn btn-outline-red quote-prev" data-goto="1">← Geri</button>
+              <button type="button" class="btn btn-red quote-next" data-goto="3" id="quoteCalc">Hesapla →</button>
+            </div>
+          </div>
+
+          <!-- ADIM 3 -->
+          <div class="quote-panel" data-panel="3">
+            <div class="quote-result" id="quoteResult">
+              <div class="qr-budget">
+                <span class="qr-budget-label">Tahmini Bütçe Aralığı</span>
+                <span class="qr-budget-val" id="qrBudget">—</span>
+                <span class="qr-budget-sub" id="qrBudgetSub"></span>
+              </div>
+              <div class="qr-spec">
+                <h4>Teknik Şartname Taslağı</h4>
+                <ul id="qrSpec"></ul>
+              </div>
+              <p class="qr-disclaimer">⚠️ Bu rakamlar yalnızca <strong>tahmini ön bilgi</strong> amaçlıdır; kesin fiyat keşif sonrası netleşir.</p>
+              <div class="quote-nav">
+                <button type="button" class="btn btn-outline-red quote-prev" data-goto="2">← Değiştir</button>
+                <a id="quoteWA" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-red" style="background:linear-gradient(135deg,#16a34a,#15803d);">💬 Bu Taslakla Teklif Al</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) TERMAL ÖNCESİ / SONRASI SLIDER -->
+    <section id="termal" class="section thermal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Kanıtlanmış Performans</span>
+          <h2 class="section-title">Isı Yalıtımı: Öncesi &amp; Sonrası</h2>
+          <p class="section-description">Termal kamera görüntülerinde kırmızı bölgeler ısı kaybını gösterir. Kaydırıcıyı sürükleyerek yalıtımın farkını görün.</p>
+        </div>
+
+        <div class="thermal-slider" id="thermalSlider">
+          <div class="thermal-img thermal-after" id="thermalAfter"></div>
+          <div class="thermal-img thermal-before" id="thermalBefore">
+            <span class="thermal-tag thermal-tag-before">Yalıtım ÖNCESİ</span>
+          </div>
+          <span class="thermal-tag thermal-tag-after">Yalıtım SONRASI</span>
+          <div class="thermal-handle" id="thermalHandle">
+            <span class="thermal-handle-line"></span>
+            <span class="thermal-handle-knob">⇄</span>
+          </div>
+          <input type="range" min="0" max="100" value="50" class="thermal-range" id="thermalRange" aria-label="Öncesi/Sonrası karşılaştırma kaydırıcısı">
+        </div>
+        <div class="thermal-scale">
+          <span>Soğuk (iyi yalıtım)</span>
+          <span class="thermal-scale-bar"></span>
+          <span>Sıcak (ısı kaybı)</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Harita Section -->
     <section class="section" style="padding-top: var(--space-2xl); padding-bottom: var(--space-2xl);">
       <div class="container">
@@ -582,6 +739,8 @@
 
     <!-- JavaScript -->
     <script src="assets/js/main.js?v=6"></script>
+    <!-- Premium interaktif modüller (katman görselleştirici, teklif hesaplayıcı, termal slider) -->
+    <script src="assets/js/premium-tools.js?v=1" defer></script>
     <!-- Supabase Dinamik İçerik -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="assets/js/supabase-config.js"></script>
