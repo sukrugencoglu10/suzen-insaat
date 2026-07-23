@@ -31,9 +31,11 @@
   const layerList = document.getElementById("layerList");
 
   function zFor(no, exploded) {
-    // no:1 en üstte (en yüksek translateZ). 6 katman.
-    const gap = exploded ? 46 : 13;
-    return (6 - no) * gap;
+    // Katmanları merkez etrafında simetrik aç: üst katmanlar yukarı, alt
+    // katmanlar aşağı kayar. Böylece açıldığında yukarı taşıp toolbar'ı örtmez.
+    const gap = exploded ? 42 : 13;
+    const mid = (LAYERS.length + 1) / 2; // 3.5
+    return (mid - no) * gap;
   }
 
   function buildLayers() {

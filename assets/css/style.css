@@ -3256,7 +3256,7 @@ a:hover {
 }
 
 .iso-wrap { display: flex; flex-direction: column; gap: var(--space-lg); }
-.iso-toolbar { display: flex; gap: var(--space-sm); justify-content: center; }
+.iso-toolbar { display: flex; gap: var(--space-sm); justify-content: center; position: relative; z-index: 3; }
 .iso-btn {
   background: var(--accent);
   color: #fff;
@@ -3279,6 +3279,8 @@ a:hover {
   align-items: center;
   justify-content: center;
   perspective: 1400px;
+  position: relative;
+  z-index: 1;
 }
 .iso-stack {
   position: relative;
