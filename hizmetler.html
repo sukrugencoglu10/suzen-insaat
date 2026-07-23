@@ -46,34 +46,167 @@
     </div>
   </header>
 
-  <section class="section" style="padding-top: calc(100px + 2rem)">
+  <!-- ELİT HERO BANNER -->
+  <section class="svc-hero" style="background-image:linear-gradient(120deg, rgba(18,21,24,.92) 0%, rgba(18,21,24,.72) 55%, rgba(18,21,24,.55) 100%), url('assets/images/building_dream_home.jpeg')">
+    <div class="container">
+      <nav class="svc-breadcrumb"><a href="index.html">Ana Sayfa</a> <span>/</span> Hizmetler</nav>
+      <span class="section-label svc-hero-label">Hizmetlerimiz</span>
+      <h1 class="svc-hero-title">Uzmanlık Alanlarımız</h1>
+      <p class="svc-hero-sub">Çatıdan cepheye, zeminden yalıtıma — sektörün önde gelen markalarıyla anahtar teslim, garantili çözümler.</p>
+      <div class="svc-hero-stats">
+        <div class="svc-stat"><strong data-count="20">20+</strong><span>Yıl Tecrübe</span></div>
+        <div class="svc-stat"><strong data-count="50">50+</strong><span>Tamamlanan Proje</span></div>
+        <div class="svc-stat"><strong data-count="3">3</strong><span>Uzmanlık Alanı</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- İNTERAKTİF HİZMET GEZGİNİ -->
+  <section class="section svc-explorer-section">
     <div class="container">
       <div class="section-header">
-        <span class="section-label">Hizmetlerimiz</span>
-        <h2 class="section-title">Uzman Olduğumuz Alanlar</h2>
-        <p class="section-description">Sektörün önde gelen markaları ile iş birliği içinde, kaliteli ve güvenilir hizmet sunuyoruz.</p>
+        <span class="section-label">Ne Yapıyoruz?</span>
+        <h2 class="section-title">Hizmetleri Keşfedin</h2>
+        <p class="section-description">Bir hizmete tıklayın; kapsamı, kullandığımız markaları ve avantajlarını görün.</p>
       </div>
 
-      <div class="grid grid-3" style="width: 920px; max-width: 100%; margin: 0 auto;">
-        <div class="card">
-          <div class="card-icon">🏠</div>
-          <h3>Çatı Kaplama & İzolasyon</h3>
-          <p>Onduline A.Ş. bayii olarak profesyonel çatı kaplama ve izolasyon hizmetleri sunuyoruz.</p>
-          <a href="hizmetler/cati-kaplama.html" class="btn btn-red">Detaylı Bilgi →</a>
+      <div class="svc-explorer">
+        <div class="svc-tabs" role="tablist">
+          <button class="svc-tab active" data-svc="cati" role="tab">
+            <span class="svc-tab-ico">🏠</span>
+            <span class="svc-tab-t">Çatı Kaplama &amp; İzolasyon</span>
+          </button>
+          <button class="svc-tab" data-svc="cephe" role="tab">
+            <span class="svc-tab-ico">🏢</span>
+            <span class="svc-tab-t">Dış Cephe Sistemleri</span>
+          </button>
+          <button class="svc-tab" data-svc="laminant" role="tab">
+            <span class="svc-tab-ico">📐</span>
+            <span class="svc-tab-t">Laminant Parke</span>
+          </button>
         </div>
 
-        <div class="card">
-          <div class="card-icon">🏢</div>
-          <h3>Dış Cephe Sistemleri</h3>
-          <p>Weber Warkem dış cephe mantolama paket sistemleri ile enerji verimliliği sağlıyoruz.</p>
-          <a href="hizmetler/dis-cephe.html" class="btn btn-red">Detaylı Bilgi →</a>
-        </div>
+        <div class="svc-panels">
+          <!-- ÇATI -->
+          <article class="svc-panel active" data-svc="cati" role="tabpanel">
+            <div class="svc-panel-media" style="background-image:url('assets/images/3.jpg')">
+              <span class="svc-brand-badge">Onduline A.Ş. Bayii</span>
+            </div>
+            <div class="svc-panel-body">
+              <h3>Çatı Kaplama &amp; İzolasyon</h3>
+              <p>Onduline güvencesiyle su geçirmez, uzun ömürlü çatılar. Kiremit ve metal kaplamadan tam izolasyona kadar anahtar teslim uygulama.</p>
+              <ul class="svc-features">
+                <li>Onduline, kiremit &amp; metal çatı kaplama</li>
+                <li>Çatı ısı ve su yalıtımı (membran + buhar dengeleyici)</li>
+                <li>Yağmur, kar ve UV'ye karşı tam koruma</li>
+                <li>Garantili işçilik, uzun ömürlü sistem</li>
+              </ul>
+              <a href="hizmetler/cati-kaplama.html" class="btn btn-red">Detaylı Bilgi →</a>
+            </div>
+          </article>
 
-        <div class="card">
-          <div class="card-icon">📐</div>
-          <h3>Laminant Parke</h3>
-          <p>Çamsan Parkelam, AGT laminant parke satış ve uygulaması yapıyoruz.</p>
-          <a href="hizmetler/laminant.html" class="btn btn-red">Detaylı Bilgi →</a>
+          <!-- DIŞ CEPHE -->
+          <article class="svc-panel" data-svc="cephe" role="tabpanel">
+            <div class="svc-panel-media" style="background-image:url('assets/images/brick-ceramic.jpeg')">
+              <span class="svc-brand-badge">Weber Warkem Sistem</span>
+            </div>
+            <div class="svc-panel-body">
+              <h3>Dış Cephe Sistemleri</h3>
+              <p>Weber paket mantolama sistemleriyle binanızı yalıtır, enerji faturanızı düşürür ve dış cepheye şık, kalıcı bir görünüm kazandırırız.</p>
+              <ul class="svc-features">
+                <li>Mantolama (ısı yalıtım) paket sistemleri</li>
+                <li>Dekoratif dış cephe kaplama &amp; sıva</li>
+                <li>Enerji verimliliği ve yakıt tasarrufu</li>
+                <li>Akrilik / mineral esaslı kaplama seçenekleri</li>
+              </ul>
+              <a href="hizmetler/dis-cephe.html" class="btn btn-red">Detaylı Bilgi →</a>
+            </div>
+          </article>
+
+          <!-- LAMİNANT -->
+          <article class="svc-panel" data-svc="laminant" role="tabpanel">
+            <div class="svc-panel-media" style="background-image:url('assets/images/laminant-parke/agt/mood-xlarge.webp')">
+              <span class="svc-brand-badge">AGT &amp; Çamsan</span>
+            </div>
+            <div class="svc-panel-body">
+              <h3>Laminant Parke</h3>
+              <p>AGT ve Çamsan laminant parkelerin satışı ve profesyonel uygulaması. Onlarca desen arasından mekânınıza en uygun zemini birlikte seçelim.</p>
+              <ul class="svc-features">
+                <li>AGT &amp; Çamsan laminant parke satışı</li>
+                <li>Profesyonel ölçüm ve montaj</li>
+                <li>Onlarca desen &amp; koleksiyon seçeneği</li>
+                <li>Sağlıklı, dayanıklı, kolay bakımlı zeminler</li>
+              </ul>
+              <a href="hizmetler/laminant.html" class="btn btn-red">Detaylı Bilgi →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÇALIŞMA SÜRECİ -->
+  <section class="section svc-process">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Nasıl Çalışıyoruz?</span>
+        <h2 class="section-title">4 Adımda Hizmet Süreci</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <span class="process-no">01</span>
+          <span class="process-ico">📋</span>
+          <h4>Keşif &amp; Ölçüm</h4>
+          <p>Yerinde ücretsiz keşif ve milimetrik ölçüm.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-no">02</span>
+          <span class="process-ico">📝</span>
+          <h4>Ücretsiz Teklif</h4>
+          <p>Şeffaf, kalem kalem detaylı fiyat teklifi.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-no">03</span>
+          <span class="process-ico">🛠️</span>
+          <h4>Profesyonel Uygulama</h4>
+          <p>Uzman ekip ve markalı malzemeyle uygulama.</p>
+        </div>
+        <div class="process-step reveal">
+          <span class="process-no">04</span>
+          <span class="process-ico">✅</span>
+          <h4>Teslim &amp; Garanti</h4>
+          <p>Zamanında teslim ve uygulama garantisi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKA ŞERİDİ -->
+  <section class="section svc-brands">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:var(--space-xl)">
+        <span class="section-label">İş Ortaklarımız</span>
+        <h2 class="section-title">Güvenilir Markalarla Çalışıyoruz</h2>
+      </div>
+      <div class="svc-brands-row">
+        <img src="assets/images/logolar/Weber_Logo_CMYK_0.jpg" alt="Weber">
+        <img src="assets/images/logolar/agt-logo.svg" alt="AGT">
+        <img src="assets/images/logolar/izocam.svg" alt="İzocam">
+        <img src="assets/images/logolar/camsan-parke-seeklogo.png" alt="Çamsan">
+        <img src="assets/images/logolar/terra-click-Logo.png" alt="Terra Click">
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section svc-cta-section">
+    <div class="container">
+      <div class="svc-cta">
+        <h2>Projeniz için ücretsiz keşif alın</h2>
+        <p>Aklınızdaki iş için bugün bize ulaşın; ekibimiz en kısa sürede yanınızda olsun.</p>
+        <div class="svc-cta-btns">
+          <a href="https://wa.me/905324052877?text=Merhaba,%20hizmetleriniz%20hakkında%20bilgi%20almak%20istiyorum." class="btn btn-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ile Ulaşın</a>
+          <a href="tel:+905324052877" class="btn btn-outline-red svc-cta-call"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="vertical-align:-3px;margin-right:6px;"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>+90 532 405 28 77</a>
         </div>
       </div>
     </div>
@@ -145,5 +278,53 @@
   </a>
 
   <script src="assets/js/main.js"></script>
+  <script>
+    // Hizmet sekmeleri
+    (function () {
+      const tabs = document.querySelectorAll('.svc-tab');
+      const panels = document.querySelectorAll('.svc-panel');
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          const k = t.dataset.svc;
+          tabs.forEach(function (x) { x.classList.toggle('active', x === t); });
+          panels.forEach(function (p) { p.classList.toggle('active', p.dataset.svc === k); });
+        });
+      });
+
+      // Scroll reveal
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.2 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      }
+
+      // İstatistik sayaç animasyonu
+      function animateCount(el) {
+        const target = parseInt(el.dataset.count, 10) || 0;
+        const suffix = el.textContent.replace(/[0-9]/g, '').trim();
+        let cur = 0;
+        const step = Math.max(1, Math.round(target / 40));
+        const timer = setInterval(function () {
+          cur += step;
+          if (cur >= target) { cur = target; clearInterval(timer); }
+          el.textContent = cur + suffix;
+        }, 30);
+      }
+      const stats = document.querySelectorAll('.svc-stat strong[data-count]');
+      if ('IntersectionObserver' in window && stats.length) {
+        const so = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { animateCount(e.target); so.unobserve(e.target); }
+          });
+        }, { threshold: 0.6 });
+        stats.forEach(function (s) { so.observe(s); });
+      }
+    })();
+  </script>
 </body>
 </html>
