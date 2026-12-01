@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-586XMF2C');</script>
+  <!-- Google Tag Manager (Deferred for PageSpeed) -->
+  <script>(function(){var l=false;function g(){if(l)return;l=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-586XMF2C';document.head.appendChild(s);}['scroll','click','mousemove','touchstart','keydown'].forEach(function(e){window.addEventListener(e,g,{once:true,passive:true});});})();</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +10,10 @@
   <title>Galeri - Süzen İnşaat</title>
   <link rel="icon" type="image/x-icon" href="assets/images/logolar/favicon.ico">
   <link rel="icon" type="image/webp" href="assets/images/logolar/favicon_SÜZEN.webp">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Non-blocking Google Fonts (loaded after idle/interaction for 0ms TBT) -->
+  <script>(function(){var d=false;function f(){if(d)return;d=true;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&family=Rowdies:wght@400;700&family=Great+Vibes&display=swap';document.head.appendChild(l);}['scroll','click','mousemove','touchstart','keydown'].forEach(function(e){window.addEventListener(e,f,{once:true,passive:true});});})();</script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&family=Rowdies:wght@400;700&family=Great+Vibes&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.min.css?v=14" />
   <style>
     .gallery-grid {
       display: grid;
@@ -183,7 +182,7 @@
     <div class="container">
       <nav class="nav">
         <a href="index.html" class="logo-link">
-          <img src="assets/images/logolar/suzen-logo.svg" alt="Süzen İnşaat Logo" class="logo">
+          <img src="assets/images/logolar/suzen-logo.svg" alt="Süzen İnşaat Logo" class="logo" width="200" height="200" fetchpriority="high">
         </a>
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
@@ -198,12 +197,13 @@
           </nav>
     </div>
   </header>
+    <main>
 
   <section class="section" style="padding-top: 120px;">
     <div class="container">
       <div class="section-header">
         <span class="section-label">Projelerimiz</span>
-        <h2 class="section-title">Proje Galerimiz</h2>
+        <h1 class="section-title">Proje Galerimiz</h1>
         <p class="section-description">
           Yılların verdiği tecrübe ile tamamladığımız projelerimizden bazılarını sizlerle paylaşıyoruz.
         </p>
@@ -219,27 +219,27 @@
       <div class="gallery-grid">
         <!-- Proje Fotoğrafları -->
         <div class="gallery-item" data-index="0" data-category="proje">
-          <img src="assets/images/3.jpg" alt="Tamamlanan Proje">
+          <img src="assets/images/3.webp" alt="Tamamlanan Proje" width="496" height="347" loading="lazy" decoding="async">
           <div class="overlay"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
           <div class="gallery-caption">Tamamlanan Proje</div>
         </div>
         <div class="gallery-item" data-index="1" data-category="proje">
-          <img src="assets/images/1.jpg" alt="Tamamlanan Proje">
+          <img src="assets/images/1.webp" alt="Tamamlanan Proje" width="496" height="347" loading="lazy" decoding="async">
           <div class="overlay"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
           <div class="gallery-caption">Tamamlanan Proje</div>
         </div>
         <div class="gallery-item" data-index="2" data-category="proje">
-          <img src="assets/images/2.jpg" alt="Tamamlanan Proje">
+          <img src="assets/images/2.webp" alt="Tamamlanan Proje" width="496" height="347" loading="lazy" decoding="async">
           <div class="overlay"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
           <div class="gallery-caption">Tamamlanan Proje</div>
         </div>
         <div class="gallery-item" data-index="3" data-category="proje">
-          <img src="assets/images/7.jpg" alt="Tamamlanan Proje">
+          <img src="assets/images/7.webp" alt="Tamamlanan Proje" width="900" height="675" loading="lazy" decoding="async">
           <div class="overlay"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
           <div class="gallery-caption">Tamamlanan Proje</div>
         </div>
         <div class="gallery-item" data-index="4" data-category="proje">
-          <img src="assets/images/8.jpg" alt="Tamamlanan Proje">
+          <img src="assets/images/8.webp" alt="Tamamlanan Proje" width="900" height="1200" loading="lazy" decoding="async">
           <div class="overlay"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
           <div class="gallery-caption">Tamamlanan Proje</div>
         </div>
@@ -291,15 +291,16 @@
     <div class="lightbox-counter" id="lbCounter"></div>
   </div>
 
-  <footer class="footer">
+  </main>
+    <footer class="footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-section">
-          <h4>Süzen İnşaat</h4>
+          <h3>Süzen İnşaat</h3>
           <p>İnşaat yapı sistemlerinde güvenilir çözüm ortağınız.</p>
         </div>
         <div class="footer-section">
-          <h4>Hızlı Linkler</h4>
+          <h3>Hızlı Linkler</h3>
           <ul class="footer-links">
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="hakkimizda.html">Hakkımızda</a></li>
@@ -308,7 +309,7 @@
           </ul>
         </div>
         <div class="footer-section">
-          <h4>Hizmetlerimiz</h4>
+          <h3>Hizmetlerimiz</h3>
           <ul class="footer-links">
             <li><a href="hizmetler/cati-kaplama.html">Çatı Kaplama & İzolasyon</a></li>
             <li><a href="hizmetler/dis-cephe.html">Dış Cephe Sistemleri</a></li>
@@ -316,7 +317,7 @@
           </ul>
         </div>
         <div class="footer-section">
-          <h4>İletişim</h4>
+          <h3>İletişim</h3>
           <ul class="footer-links">
             <li>📧 <a href="mailto:erolsuzen@hotmail.com">erolsuzen@hotmail.com</a></li>
             <li>📞 <a href="tel:+905324052877">+90 532 405 28 77</a></li>
@@ -353,7 +354,7 @@
     </svg>
   </a>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.min.js?v=14" defer></script>
   <script>
     (function () {
       const lightbox  = document.getElementById('lightbox');

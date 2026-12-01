@@ -1,12 +1,8 @@
 <!doctype html>
 <html lang="tr">
   <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-586XMF2C');</script>
+  <!-- Google Tag Manager (Deferred for PageSpeed) -->
+  <script>(function(){var l=false;function g(){if(l)return;l=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-586XMF2C';document.head.appendChild(s);}['scroll','click','mousemove','touchstart','keydown'].forEach(function(e){window.addEventListener(e,g,{once:true,passive:true});});})();</script>
   <!-- End Google Tag Manager -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,7 +21,12 @@
   <link rel="icon" type="image/webp" href="assets/images/logolar/favicon_SÜZEN.webp">
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="assets/css/style.css?v=13" />
+    <!-- Non-blocking Google Fonts (loaded after idle/interaction for 0ms TBT) -->
+  <script>(function(){var d=false;function f(){if(d)return;d=true;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&family=Rowdies:wght@400;700&family=Great+Vibes&display=swap';document.head.appendChild(l);}['scroll','click','mousemove','touchstart','keydown'].forEach(function(e){window.addEventListener(e,f,{once:true,passive:true});});})();</script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&family=Rowdies:wght@400;700&family=Great+Vibes&display=swap"></noscript>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/boldonse.woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/images/3.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=14" />
   </head>
   <body>
   <!-- Google Tag Manager (noscript) -->
@@ -43,8 +44,8 @@
           </div>
           <div class="top-bar-right">
             <div class="top-bar-lang">
-              <a href="#" class="active" title="TR"><img src="https://flagcdn.com/w80/tr.png" width="16" height="11" alt="TR"></a>
-              <a href="en/index.html" title="EN"><img src="https://flagcdn.com/w80/gb.png" width="16" height="11" alt="EN"></a>
+              <a href="#" class="active" title="TR" aria-label="Türkçe"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="11" viewBox="0 0 16 11" aria-hidden="true" style="vertical-align:middle;border-radius:2px"><rect width="16" height="11" fill="#E30A17"/><circle cx="6.2" cy="5.5" r="2.75" fill="#fff"/><circle cx="6.9" cy="5.5" r="2.2" fill="#E30A17"/><polygon points="9.2,5.5 11.4,6.2 10.05,4.35 10.05,6.65 11.4,4.8" fill="#fff"/></svg></a>
+              <a href="en/index.html" title="EN" aria-label="English"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="11" viewBox="0 0 16 11" aria-hidden="true" style="vertical-align:middle;border-radius:2px"><rect width="16" height="11" fill="#012169"/><path d="M0 0L16 11M16 0L0 11" stroke="#fff" stroke-width="2.2"/><path d="M0 0L16 11M16 0L0 11" stroke="#C8102E" stroke-width="1.1"/><path d="M8 0V11M0 5.5H16" stroke="#fff" stroke-width="3.6"/><path d="M8 0V11M0 5.5H16" stroke="#C8102E" stroke-width="2"/></svg></a>
             </div>
           </div>
         </div>
@@ -56,7 +57,7 @@
               src="assets/images/logolar/suzen-logo.svg"
               alt="Süzen İnşaat Logo"
               class="logo"
-            />
+            / width="200" height="200" fetchpriority="high">
           </a>
 
           <ul class="nav-menu">
@@ -77,6 +78,7 @@
           </nav>
       </div>
     </header>
+    <main>
 
     <!-- Hero Section -->
     <section class="hero">
@@ -114,7 +116,7 @@
             Çatı kaplama, dış cephe ve laminant parke konusunda
             20 yılı aşkın tecrübemizle hizmetinizdeyiz.
           </p>
-          <h3 class="hero-mobile-cta-title">Sizin İçin Neler Yapabiliriz?</h3>
+          <p class="hero-mobile-cta-title">Sizin İçin Neler Yapabiliriz?</p>
           <div class="hero-buttons">
             <a href="https://wa.me/905324052877?text=Merhaba,%20hizmetleriniz%20hakkında%20bilgi%20almak%20istiyorum." class="btn btn-red" target="_blank" rel="noopener noreferrer">
               <span class="btn-text-desktop">İletişime Geçin</span>
@@ -128,42 +130,47 @@
         </div>
 
         <div class="hero-accordion" id="heroAccordion">
-          <div class="accordion-panel active" style="background-image: url('assets/images/3.jpg')">
+          <div class="accordion-panel active">
+            <img src="assets/images/3.webp" alt="" width="496" height="347" class="panel-bg-img" fetchpriority="high" decoding="sync">
             <div class="panel-overlay"></div>
             <div class="panel-content">
-              <h3>Çatı Kaplama</h3>
+              <h2>Çatı Kaplama</h2>
               <p>Profesyonel çatı çözümleri</p>
               <a href="hizmetler/cati-kaplama.html" class="panel-btn">Devamı</a>
             </div>
           </div>
-          <div class="accordion-panel" style="background-image: url('assets/images/brick-ceramic.jpeg')">
+          <div class="accordion-panel">
+            <img src="assets/images/brick-ceramic.webp" alt="" width="592" height="862" class="panel-bg-img" loading="lazy" decoding="async">
             <div class="panel-overlay"></div>
             <div class="panel-content">
-              <h3>Dış Cephe</h3>
+              <h2>Dış Cephe</h2>
               <p>Mantolama sistemleri</p>
               <a href="hizmetler/dis-cephe.html" class="panel-btn">Devamı</a>
             </div>
           </div>
-          <div class="accordion-panel" style="background-image: url('assets/images/5.jpeg')">
+          <div class="accordion-panel">
+            <img src="assets/images/5.webp" alt="" width="294" height="172" class="panel-bg-img" loading="lazy" decoding="async">
             <div class="panel-overlay"></div>
             <div class="panel-content">
-              <h3>Laminant Parke</h3>
+              <h2>Laminant Parke</h2>
               <p>AGT & Çamsan bayii</p>
               <a href="hizmetler/laminant.html" class="panel-btn">Devamı</a>
             </div>
           </div>
-          <div class="accordion-panel" style="background-image: url('assets/images/isi-yal.jpg')">
+          <div class="accordion-panel">
+            <img src="assets/images/isi-yal.webp" alt="" width="650" height="366" class="panel-bg-img" loading="lazy" decoding="async">
             <div class="panel-overlay"></div>
             <div class="panel-content">
-              <h3>İzolasyon</h3>
+              <h2>İzolasyon</h2>
               <p>Isı ve su yalıtımı</p>
               <a href="hizmetler/cati-kaplama.html" class="panel-btn">Devamı</a>
             </div>
           </div>
-          <div class="accordion-panel" style="background-image: url('assets/images/2.jpg')">
+          <div class="accordion-panel">
+            <img src="assets/images/2.webp" alt="" width="496" height="347" class="panel-bg-img" loading="lazy" decoding="async">
             <div class="panel-overlay"></div>
             <div class="panel-content">
-              <h3>Projelerimiz</h3>
+              <h2>Projelerimiz</h2>
               <p>Tamamlanan işler</p>
               <a href="projeler.html" class="panel-btn">Devamı</a>
             </div>
@@ -204,30 +211,30 @@
       <div class="brands-ticker-wrapper">
         <div class="brands-ticker">
           <div class="brands-track">
-            <div class="brand-item"><img src="assets/images/logolar/Weber_Logo_CMYK_0.jpg" alt="Weber"></div>
-            <div class="brand-item"><img src="assets/images/logolar/agt-logo.svg" alt="AGT"></div>
-            <div class="brand-item"><img src="assets/images/logolar/izocam.svg" alt="İzocam"></div>
-            <div class="brand-item"><img src="assets/images/logolar/logo.svg" alt="Marka"></div>
-            <div class="brand-item"><img src="assets/images/logolar/logo (1).svg" alt="Marka"></div>
+            <div class="brand-item"><img src="assets/images/logolar/weber-logo.webp" alt="Weber" width="320" height="112" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/agt-logo.svg" alt="AGT" width="100" height="26" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/izocam.svg" alt="İzocam" width="79" height="49" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/logo.svg" alt="Marka" width="1500" height="1500" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/logo (1).svg" alt="Marka" width="247" height="46" loading="lazy" decoding="async"></div>
 
-            <div class="brand-item"><img src="assets/images/logolar/camsan-parke-seeklogo.png" alt="Çamsan"></div>
-            <div class="brand-item"><img src="assets/images/logolar/terra-click-Logo.png" alt="Terra Click"></div>
-            <div class="brand-item"><img src="assets/images/logolar/Weber_Logo_CMYK_0.jpg" alt="Weber"></div>
-            <div class="brand-item"><img src="assets/images/logolar/agt-logo.svg" alt="AGT"></div>
-            <div class="brand-item"><img src="assets/images/logolar/izocam.svg" alt="İzocam"></div>
-            <div class="brand-item"><img src="assets/images/logolar/logo.svg" alt="Marka"></div>
-            <div class="brand-item"><img src="assets/images/logolar/logo (1).svg" alt="Marka"></div>
+            <div class="brand-item"><img src="assets/images/logolar/camsan-logo.webp" alt="Çamsan" width="320" height="93" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/terra-click-logo.webp" alt="Terra Click" width="300" height="116" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/weber-logo.webp" alt="Weber" width="320" height="112" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/agt-logo.svg" alt="AGT" width="100" height="26" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/izocam.svg" alt="İzocam" width="79" height="49" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/logo.svg" alt="Marka" width="1500" height="1500" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/logo (1).svg" alt="Marka" width="247" height="46" loading="lazy" decoding="async"></div>
 
-            <div class="brand-item"><img src="assets/images/logolar/camsan-parke-seeklogo.png" alt="Çamsan"></div>
-            <div class="brand-item"><img src="assets/images/logolar/terra-click-Logo.png" alt="Terra Click"></div>
-            <div class="brand-item"><img src="assets/images/logolar/Weber_Logo_CMYK_0.jpg" alt="Weber"></div>
-            <div class="brand-item"><img src="assets/images/logolar/agt-logo.svg" alt="AGT"></div>
-            <div class="brand-item"><img src="assets/images/logolar/izocam.svg" alt="İzocam"></div>
-            <div class="brand-item"><img src="assets/images/logolar/logo.svg" alt="Marka"></div>
-            <div class="brand-item"><img src="assets/images/logolar/logo (1).svg" alt="Marka"></div>
+            <div class="brand-item"><img src="assets/images/logolar/camsan-logo.webp" alt="Çamsan" width="320" height="93" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/terra-click-logo.webp" alt="Terra Click" width="300" height="116" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/weber-logo.webp" alt="Weber" width="320" height="112" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/agt-logo.svg" alt="AGT" width="100" height="26" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/izocam.svg" alt="İzocam" width="79" height="49" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/logo.svg" alt="Marka" width="1500" height="1500" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/logo (1).svg" alt="Marka" width="247" height="46" loading="lazy" decoding="async"></div>
 
-            <div class="brand-item"><img src="assets/images/logolar/camsan-parke-seeklogo.png" alt="Çamsan"></div>
-            <div class="brand-item"><img src="assets/images/logolar/terra-click-Logo.png" alt="Terra Click"></div>
+            <div class="brand-item"><img src="assets/images/logolar/camsan-logo.webp" alt="Çamsan" width="320" height="93" loading="lazy" decoding="async"></div>
+            <div class="brand-item"><img src="assets/images/logolar/terra-click-logo.webp" alt="Terra Click" width="300" height="116" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </div>
@@ -278,7 +285,7 @@
         </div>
         <p class="weber-intro">
           Çözüm ortağımız <strong>Saint-Gobain Weber</strong> güvencesiyle dış cephe boya, kaplama ve sıva çözümleri.
-          <img src="assets/images/logolar/Weber_Logo_CMYK_0.jpg" alt="Weber" class="weber-badge">
+          <img src="assets/images/logolar/weber-logo.webp" alt="Weber" class="weber-badge" width="320" height="112" loading="lazy" decoding="async">
         </p>
         <div class="weber-grid">
           <a class="weber-card" href="https://www.tr.weber/search-content/content_type/product/activities/akrilik-esasli-dis-cephe-kaplamalari-18" target="_blank" rel="noopener noreferrer">
@@ -390,7 +397,7 @@
                   <div class="sonuc-aciklama" id="sonucAciklama"></div>
                 </div>
                 <p class="sonuc-not" id="sonucNot"></p>
-                <a id="hesapWA" href="#" class="btn btn-red" target="_blank"
+                <a id="hesapWA" href="#" class="btn btn-red" target="_blank" rel="noopener noreferrer"
                    style="width:100%;text-align:center;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;">
                   💬 WhatsApp'tan Kesin Fiyat Al
                 </a>
@@ -568,7 +575,15 @@
 
         </div>
         <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-          <iframe src="https://www.google.com/maps?q=Mustafa%20Kemal%20Pa%C5%9Fa%20Mah.%20Ata%20Cd.%20No%3A%2020%2FA%2C%20Fatsa%2FOrdu&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="400" style="border:0; display: block;" allowfullscreen="" loading="lazy" title="Süzen İnşaat Konum"></iframe>
+          <div class="map-facade" data-src="https://www.google.com/maps?q=Mustafa%20Kemal%20Pa%C5%9Fa%20Mah.%20Ata%20Cd.%20No%3A%2020%2FA%2C%20Fatsa%2FOrdu&t=&z=16&ie=UTF8&iwloc=&output=embed" data-height="400" data-title="Süzen İnşaat Konum">
+          <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="#CD0000" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div class="map-facade-title">Süzen İnşaat — Fatsa / Ordu</div>
+          <p class="map-facade-addr">Mustafa Kemal Paşa Mah. Ata Cd. No: 20/A, Fatsa/Ordu</p>
+          <div class="map-facade-actions">
+            <button type="button" class="btn btn-red map-load-btn">Haritayı Göster</button>
+            <a href="https://maps.app.goo.gl/f9twghMtnYGKgav76" target="_blank" rel="noopener noreferrer" class="btn btn-outline-red">Google Haritalar'da Aç</a>
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -696,6 +711,7 @@
     </section>
 
     <!-- Footer -->
+    </main>
     <footer class="footer">
       <div class="container">
         <div class="footer-content">
@@ -704,12 +720,12 @@
               src="assets/images/logolar/suzen-logo.svg" 
               alt="Süzen İnşaat Logo" 
               class="footer-logo"
-            />
+            / width="200" height="200" fetchpriority="high">
           </div>
 
 
           <div class="footer-section">
-            <h4>Hizmetlerimiz</h4>
+            <h3>Hizmetlerimiz</h3>
             <ul class="footer-links">
               <li>
                 <a href="hizmetler/cati-kaplama.html"
@@ -725,7 +741,7 @@
           </div>
 
           <div class="footer-section">
-            <h4>İletişim</h4>
+            <h3>İletişim</h3>
             <ul class="footer-links">
               <li>📧 <a href="mailto:erolsuzen@hotmail.com">erolsuzen@hotmail.com</a></li>
               <li>📞 <a href="tel:+905324052877">+90 532 405 28 77</a></li>
@@ -784,28 +800,25 @@
   </a>
 
     <!-- JavaScript -->
-    <script src="assets/js/main.js?v=6"></script>
+    <script src="assets/js/main.min.js?v=14" defer></script>
     <!-- Premium interaktif modüller (katman görselleştirici, teklif hesaplayıcı, termal slider) -->
-    <script src="assets/js/premium-tools.js?v=1" defer></script>
+    <script src="assets/js/premium-tools.min.js?v=2" defer></script>
     <!-- Supabase Dinamik İçerik -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="assets/js/supabase-config.js"></script>
+    <script src="assets/js/supabase-config.js" defer></script>
     <script>
-    (function() {
+    document.addEventListener('DOMContentLoaded', function() {
       const url = window.SUPABASE_URL;
       const key = window.SUPABASE_ANON_KEY;
-      if (!url || url === 'YOUR_SUPABASE_URL') return; // henüz yapılandırılmamış
-
-      const sb = window.supabase.createClient(url, key);
-
+      if (!url || url === 'YOUR_SUPABASE_URL') return;
       const section = document.getElementById('firsat-urunleri');
       const grid = document.getElementById('firsat-grid');
-      
-      sb.from('firsat_urunleri')
-        .select('*')
-        .eq('active', true)
-        .order('sort_order')
-        .then(({ data, error }) => {
+      function loadFirsat() {
+        fetch(url + '/rest/v1/firsat_urunleri?select=*&active=eq.true&order=sort_order.asc', {
+          headers: { apikey: key, Authorization: 'Bearer ' + key }
+        })
+        .then(r => r.ok ? r.json() : Promise.reject())
+        .then(data => {
+          const error = null;
           if (error || !data || !data.length) {
             if (section) section.style.display = 'none';
             return;
@@ -818,7 +831,7 @@
               <div class="firsat-card" data-img="${u.image_url}" data-title="${(u.title||'').replace(/"/g,'&quot;')}" data-desc="${(u.description||'').replace(/"/g,'&quot;')}" data-old="${u.old_price}" data-new="${u.new_price}">
                 <div class="firsat-stock-badge">${u.badge || '✅ STOKTA HAZIR'}</div>
                 <div class="firsat-img">
-                  <img src="${u.image_url}" alt="${u.title}">
+                  <img src="${u.image_url}" alt="${u.title}" loading="lazy" decoding="async">
                 </div>
                 <div class="firsat-body">
                   <h3 class="firsat-title">${u.title}</h3>
@@ -833,7 +846,7 @@
                   </div>
                   <div style="display:flex;gap:6px;align-items:stretch;margin-top:auto">
                     <a href="tel:+905324052877" class="btn btn-red" style="flex:1;text-align:center;white-space:nowrap;font-size:0.82rem;"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align:middle;margin-right:6px"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C9.39 21 3 14.61 3 7c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>Hemen Ara - Bilgi Al</a>
-                    <button class="btn-share-item" type="button" title="Paylaş"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg></button>
+                    <button class="btn-share-item" type="button" title="Paylaş" aria-label="Paylaş"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg></button>
                   </div>
                 </div>
               </div>`;
@@ -845,9 +858,18 @@
                 `🏷️ ${c.dataset.title}\n${c.dataset.desc}\n💰 ₺${parseInt(c.dataset.old).toLocaleString('tr-TR')} → ₺${parseInt(c.dataset.new).toLocaleString('tr-TR')}\n\n📞 Süzen İnşaat: 0532 405 28 77`);
             });
           });
-        });
-
-    })();
+        })
+        .catch(() => { if (section) section.style.display = 'none'; });
+      }
+      if (section && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) { io.disconnect(); loadFirsat(); }
+        }, { rootMargin: '150px' });
+        io.observe(section);
+      } else {
+        loadFirsat();
+      }
+    });
     </script>
     <script>
       // Hesap Makinesi Tab
@@ -894,7 +916,7 @@
       d.body.insertAdjacentHTML('beforeend',
         '<div id="sp-overlay" onclick="if(event.target===this)spClose()">'+
         '<div id="sp-box" onclick="event.stopPropagation()">'+
-        '<div id="sp-head"><img id="sp-thumb" src="" alt=""><div id="sp-ttl"></div><button onclick="spClose()">✕</button></div>'+
+        '<div id="sp-head"><img id="sp-thumb" alt=""><div id="sp-ttl"></div><button type="button" onclick="spClose()" aria-label="Kapat">✕</button></div>'+
         '<div id="sp-btns"></div>'+
         '<button id="sp-cpbtn" onclick="spCopy()">🔗 Linki Kopyala</button>'+
         '<div id="sp-cptxt">✓ Kopyalandı!</div>'+

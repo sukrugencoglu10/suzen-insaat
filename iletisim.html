@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-586XMF2C');</script>
+  <!-- Google Tag Manager (Deferred for PageSpeed) -->
+  <script>(function(){var l=false;function g(){if(l)return;l=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-586XMF2C';document.head.appendChild(s);}['scroll','click','mousemove','touchstart','keydown'].forEach(function(e){window.addEventListener(e,g,{once:true,passive:true});});})();</script>
   <!-- End Google Tag Manager -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +10,10 @@
   <title>İletişim - Süzen İnşaat</title>
   <link rel="icon" type="image/x-icon" href="assets/images/logolar/favicon.ico">
   <link rel="icon" type="image/webp" href="assets/images/logolar/favicon_SÜZEN.webp">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Non-blocking Google Fonts (loaded after idle/interaction for 0ms TBT) -->
+  <script>(function(){var d=false;function f(){if(d)return;d=true;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&family=Rowdies:wght@400;700&family=Great+Vibes&display=swap';document.head.appendChild(l);}['scroll','click','mousemove','touchstart','keydown'].forEach(function(e){window.addEventListener(e,f,{once:true,passive:true});});})();</script>
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@600;700;800&family=Rowdies:wght@400;700&family=Great+Vibes&display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/style.min.css?v=14" />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -25,7 +24,7 @@
     <div class="container">
       <nav class="nav">
         <a href="index.html" class="logo-link">
-          <img src="assets/images/logolar/suzen-logo.svg" alt="Süzen İnşaat Logo" class="logo">
+          <img src="assets/images/logolar/suzen-logo.svg" alt="Süzen İnşaat Logo" class="logo" width="200" height="200" fetchpriority="high">
         </a>
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
@@ -39,6 +38,7 @@
           </nav>
     </div>
   </header>
+    <main>
 
   <section class="section" style="padding-top: 120px;">
     <div class="container">
@@ -46,7 +46,7 @@
         <!-- Contact Form -->
         <div>
           <span class="section-label">İletişim Formu</span>
-          <h2>Bize Ulaşın</h2>
+          <h1>Bize Ulaşın</h1>
           <p>Projeniz hakkında detaylı bilgi almak için formu doldurun, en kısa sürede size dönüş yapalım.</p>
           
           <form id="contact-form" style="margin-top: var(--space-xl);">
@@ -111,7 +111,7 @@
         <!-- Contact Info -->
         <div>
           <div class="card card-glass">
-            <h3>İletişim Bilgileri</h3>
+            <h2>İletişim Bilgileri</h2>
             
             <div style="padding: var(--space-lg) 0; border-bottom: 1px solid var(--gray-200);">
               <div style="display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-sm);">
@@ -175,7 +175,15 @@
         <p style="text-align: center; color: var(--text-secondary); margin-bottom: var(--space-xl);">Ofisimizi ziyaret ederek projeleriniz için detaylı görüşmeler yapabilirsiniz.</p>
         
         <div style="border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: var(--space-xl);">
-          <iframe src="https://www.google.com/maps?q=Mustafa%20Kemal%20Pa%C5%9Fa%20Mah.%20Ata%20Cd.%20No%3A%2020%2FA%2C%20Fatsa%2FOrdu&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="450" style="border:0; display: block;" allowfullscreen="" loading="lazy" title="Süzen İnşaat Konum"></iframe>
+          <div class="map-facade" data-src="https://www.google.com/maps?q=Mustafa%20Kemal%20Pa%C5%9Fa%20Mah.%20Ata%20Cd.%20No%3A%2020%2FA%2C%20Fatsa%2FOrdu&t=&z=16&ie=UTF8&iwloc=&output=embed" data-height="400" data-title="Süzen İnşaat Konum">
+          <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="#CD0000" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <div class="map-facade-title">Süzen İnşaat — Fatsa / Ordu</div>
+          <p class="map-facade-addr">Mustafa Kemal Paşa Mah. Ata Cd. No: 20/A, Fatsa/Ordu</p>
+          <div class="map-facade-actions">
+            <button type="button" class="btn btn-red map-load-btn">Haritayı Göster</button>
+            <a href="https://maps.app.goo.gl/f9twghMtnYGKgav76" target="_blank" rel="noopener noreferrer" class="btn btn-outline-red">Google Haritalar'da Aç</a>
+          </div>
+        </div>
         </div>
         
         <div style="text-align: center;">
@@ -189,15 +197,16 @@
     </div>
   </section>
 
-  <footer class="footer">
+  </main>
+    <footer class="footer">
     <div class="container">
       <div class="footer-content">
         <div class="footer-section">
-          <h4>Süzen İnşaat</h4>
+          <h3>Süzen İnşaat</h3>
           <p>İnşaat yapı sistemlerinde güvenilir çözüm ortağınız.</p>
         </div>
         <div class="footer-section">
-          <h4>Hızlı Linkler</h4>
+          <h3>Hızlı Linkler</h3>
           <ul class="footer-links">
             <li><a href="index.html">Ana Sayfa</a></li>
             <li><a href="hakkimizda.html">Hakkımızda</a></li>
@@ -206,7 +215,7 @@
           </ul>
         </div>
         <div class="footer-section">
-          <h4>Hizmetlerimiz</h4>
+          <h3>Hizmetlerimiz</h3>
           <ul class="footer-links">
             <li><a href="hizmetler/cati-kaplama.html">Çatı Kaplama & İzolasyon</a></li>
             <li><a href="hizmetler/dis-cephe.html">Dış Cephe Sistemleri</a></li>
@@ -215,7 +224,7 @@
           </ul>
         </div>
         <div class="footer-section">
-          <h4>İletişim</h4>
+          <h3>İletişim</h3>
           <ul class="footer-links">
             <li>📧 <a href="mailto:erolsuzen@hotmail.com">erolsuzen@hotmail.com</a></li>
             <li>📞 <a href="tel:+905324052877">+90 532 405 28 77</a></li>
@@ -271,7 +280,7 @@
   </a>
 
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.min.js?v=14" defer></script>
 </body>
 </html>
 

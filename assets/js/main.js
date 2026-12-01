@@ -109,7 +109,7 @@ window.initHeroAccordion = function () {
     }, 3500);
   }
 
-  startAuto();
+  setTimeout(startAuto, 6000);
 };
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -186,16 +186,20 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // === STICKY HEADER ON SCROLL ===
-window.addEventListener("scroll", function () {
+(function () {
   const header = document.querySelector(".header");
-  if (header) {
-    if (window.scrollY > 50) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
+  if (!header) return;
+  let ticking = false;
+  window.addEventListener("scroll", function () {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(function () {
+        header.classList.toggle("scrolled", window.scrollY > 50);
+        ticking = false;
+      });
     }
-  }
-});
+  }, { passive: true });
+})();
 
 // === SMOOTH SCROLL FOR ANCHOR LINKS ===
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -234,16 +238,7 @@ const observer = new IntersectionObserver(function (entries) {
   });
 }, observerOptions);
 
-// Observe elements with fade-in animation
-document.addEventListener("DOMContentLoaded", function () {
-  const animatedElements = document.querySelectorAll(".card, .section-header");
-  animatedElements.forEach((el) => {
-    el.style.opacity = "0";
-    el.style.transform = "translateY(30px)";
-    el.style.transition = "opacity 0.6s ease-out, transform 0.6s ease-out";
-    observer.observe(el);
-  });
-});
+// Observe elements with fade-in animation (no forced reflow on load)
 
 // === FORM VALIDATION ===
 function validateForm(formId) {
@@ -697,4 +692,24 @@ document.addEventListener("DOMContentLoaded", function () {
     icons.whatsapp +
     "</a>" +
     rightTabs.map(renderTab).join("");
+});
+
+// === LAZY GOOGLE MAPS FACADE ===
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.map-facade[data-src]').forEach(function (facade) {
+    const btn = facade.querySelector('.map-load-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      const iframe = document.createElement('iframe');
+      iframe.src = facade.dataset.src;
+      iframe.width = '100%';
+      iframe.height = facade.dataset.height || '400';
+      iframe.style.border = '0';
+      iframe.style.display = 'block';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+      iframe.title = facade.dataset.title || 'Süzen İnşaat Konum';
+      facade.replaceWith(iframe);
+    });
+  });
 });
