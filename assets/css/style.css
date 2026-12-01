@@ -3826,8 +3826,7 @@ a:hover {
 
 /* High-contrast section labels on dark sections */
 .layers-section .section-label,
-.thermal-section .section-label,
-.stats-section .section-label {
+.thermal-section .section-label {
   color: #fca5a5;
 }
 
