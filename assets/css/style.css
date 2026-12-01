@@ -3004,16 +3004,31 @@ a:hover {
     margin-top: 12px;
   }
   .hero-slider-dots .dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .hero-slider-dots .dot::after {
+    content: "";
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: var(--gray-300);
-    border: none;
-    padding: 0;
-    cursor: pointer;
     transition: all var(--transition-fast);
   }
   .hero-slider-dots .dot.active {
+    width: 28px;
+    border-radius: 4px;
+    background: transparent;
+  }
+  .hero-slider-dots .dot.active::after {
     width: 22px;
     border-radius: 4px;
     background: var(--red-600);
@@ -3800,10 +3815,20 @@ a:hover {
 .brands-section,
 .firsat-section,
 .hesap-referans-section,
+.layers-section,
+.quote-section,
+.thermal-section,
 .stats-section,
 .footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 400px;
+}
+
+/* High-contrast section labels on dark sections */
+.layers-section .section-label,
+.thermal-section .section-label,
+.stats-section .section-label {
+  color: #fca5a5;
 }
 
 /* Map Facade (Click-to-load Google Maps) */
